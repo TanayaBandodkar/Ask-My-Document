@@ -36,8 +36,6 @@ A visual Retrieval-Augmented Generation (RAG) web app for reading, questioning, 
 
 ## Visuals & Demos
 
-> Save your image files under `docs/` in the repository so they display automatically on GitHub.
-
 ### Workflow Diagram
 
 ![Ask My Docs architecture and workflow diagram](docs/architecture_workflow.png)
