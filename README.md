@@ -2,19 +2,6 @@
 
 A visual Retrieval-Augmented Generation (RAG) web app for reading, questioning, and comparing PDF research papers and documents. It extracts page-level text, splits it into overlapping chunks, retrieves relevant passages for a question or multi-paper comparison, and generates responses grounded in those passages with clickable page citations and visual highlighting directly on the PDF.
 
-## Table of Contents
-
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Visuals & Demos](#visuals--demos)
-- [Architecture](#architecture)
-- [Prerequisites & Installation](#prerequisites--installation)
-- [Usage & Examples](#usage--examples)
-- [Configuration](#configuration)
-- [Project Structure](#project-structure)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
-
 ## Key Features
 
 - **Multi-PDF Upload (Up to 5 Files):** Upload and index up to 5 PDFs in a single browser session.
@@ -34,19 +21,6 @@ A visual Retrieval-Augmented Generation (RAG) web app for reading, questioning, 
 - **LLM Routing:** LiteLLM (configured with Groq by default, or any LiteLLM-supported provider)
 - **Config & Containerization:** `python-dotenv`, Docker
 
-## Visuals & Demos
-
-### Workflow Diagram
-
-![Ask My Docs architecture and workflow diagram](docs/architecture_workflow.png)
-
-### App Screenshots
-
-![Empty workspace: isolated session badge, light/dark pastel theme toggle, and split-screen layout](docs/ui_home.png)
-
-![Grounded Q&A mode: yellow sentence-level evidence highlights rendered via PyMuPDF with clickable page citations](docs/ui_qa_highlight.png)
-
-![Compare Table mode: side-by-side multi-document comparison table with latency, model, and cost metrics](docs/ui_compare_table.png)
 
 ## Architecture
 
@@ -86,3 +60,51 @@ flowchart LR
     U3 -->|POST /page-image| HL
     FILES --> HL
     HL -->|Annotated PNG| U4
+
+
+### App Screenshots
+
+![Empty workspace: isolated session badge, light/dark pastel theme toggle, and split-screen layout](docs/ui_home.png)
+
+![Grounded Q&A mode: yellow sentence-level evidence highlights rendered via PyMuPDF with clickable page citations](docs/ui_qa_highlight.png)
+
+![Compare Table mode: side-by-side multi-document comparison table with latency, model, and cost metrics](docs/ui_compare_table.png)
+
+
+## Project Structure
+Ask-My-Document/
+├── api.py                    # FastAPI routes, session isolation, and PyMuPDF page highlighter
+├── app.py                    # Earlier Streamlit prototype
+├── static/
+│   └── index.html            # Zero-build split-screen UI (light/dark pastel themes)
+├── src/
+│   ├── __init__.py
+│   ├── ingest.py             # PDF text loading and chunking
+│   ├── retriever.py          # Embeddings and ChromaDB retrieval
+│   ├── rag_pipeline.py       # Grounded Q&A, multi-paper comparison, and LiteLLM calls
+│   └── eval.py               # Evaluation helpers
+├── data/
+│   ├── papers/               # Sample PDF documents
+│   ├── chroma_db/            # Local persistent vector index
+│   └── sessions/             # Per-session uploaded PDFs (gitignored)
+├── chroma_sessions/          # Per-session Chroma stores (gitignored)
+├── docs/                     # UI screenshots and workflow diagram
+├── notebooks/
+│   └── 01_chunking_test.ipynb
+├── Dockerfile
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+
+## Configuration
+
+| Variable | Purpose | Example |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Authenticates Groq API requests | `gsk_...` |
+| `PRIMARY_MODEL` | Model used for the first generation attempt | `groq/llama-3.1-8b-instant` |
+| `FALLBACK_MODEL` | Model used if the primary request fails | `groq/llama-3.1-8b-instant` |
+
+Any other LiteLLM-supported provider can be selected by changing the model names and adding that provider's API-key variable to `.env`.
+
