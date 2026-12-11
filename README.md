@@ -39,32 +39,6 @@ Any other LiteLLM-supported provider can be selected by changing the model names
 5. Inspect the automatically highlighted evidence in the PDF viewer.
 6. Select **Compare Table** to compare methods, datasets, or findings across papers.
 
-## Project Structure
-Ask-My-Document/
-├── api.py                    # FastAPI routes, session isolation, and PyMuPDF page highlighter
-├── app.py                    # Earlier Streamlit prototype
-├── static/
-│   └── index.html            # Zero-build split-screen UI (light/dark pastel themes)
-├── src/
-│   ├── __init__.py
-│   ├── ingest.py             # PDF text loading and chunking
-│   ├── retriever.py          # Embeddings and ChromaDB retrieval
-│   ├── rag_pipeline.py       # Grounded Q&A, multi-paper comparison, and LiteLLM calls
-│   └── eval.py               # Evaluation helpers
-├── data/
-│   ├── papers/               # Sample PDF documents
-│   ├── chroma_db/            # Local persistent vector index
-│   └── sessions/             # Per-session uploaded PDFs (gitignored)
-├── chroma_sessions/          # Per-session Chroma stores (gitignored)
-├── docs/                     # UI screenshots and workflow diagram
-├── notebooks/
-│   └── 01_chunking_test.ipynb
-├── Dockerfile
-├── .dockerignore
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
 
 ### App Screenshots
 
@@ -113,3 +87,32 @@ flowchart LR
     FILES --> HL
     HL -->|Annotated PNG| U4
 
+```
+## Project Structure
+```text
+Ask-My-Document/
+├── api.py                    # FastAPI routes, session isolation, and PyMuPDF page highlighter
+├── app.py                    # Earlier Streamlit prototype
+├── static/
+│   └── index.html            # Zero-build split-screen UI (light/dark pastel themes)
+├── src/
+│   ├── __init__.py
+│   ├── ingest.py             # PDF text loading and chunking
+│   ├── retriever.py          # Embeddings and ChromaDB retrieval
+│   ├── rag_pipeline.py       # Grounded Q&A, multi-paper comparison, and LiteLLM calls
+│   └── eval.py               # Evaluation helpers
+├── data/
+│   ├── papers/               # Sample PDF documents
+│   ├── chroma_db/            # Local persistent vector index
+│   └── sessions/             # Per-session uploaded PDFs (gitignored)
+├── chroma_sessions/          # Per-session Chroma stores (gitignored)
+├── docs/                     # UI screenshots and workflow diagram
+├── notebooks/
+│   └── 01_chunking_test.ipynb
+├── Dockerfile
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
