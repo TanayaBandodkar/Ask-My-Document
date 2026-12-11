@@ -39,44 +39,6 @@ Any other LiteLLM-supported provider can be selected by changing the model names
 5. Inspect the automatically highlighted evidence in the PDF viewer.
 6. Select **Compare Table** to compare methods, datasets, or findings across papers.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    subgraph Browser["Browser UI (static/index.html)"]
-        U1["Upload up to 5 PDFs<br/>(X-Session-ID)"]
-        U2["Ask Question or<br/>Compare PDFs"]
-        U3["Page Deck &<br/>Citation Chips"]
-        U4["Highlighted PDF<br/>Page Viewer"]
-    end
-
-    subgraph Backend["FastAPI Server (api.py)"]
-        ING["src/ingest.py<br/>Extract & Chunk"]
-        RAG["src/rag_pipeline.py<br/>Q&A & Compare Table"]
-        HL["PyMuPDF Highlighter<br/>/page-image"]
-    end
-
-    subgraph Storage["Isolated Session Storage"]
-        FILES[("Session PDFs<br/>data/sessions/&lt;id&gt;/")]
-        CHROMA[("Session ChromaDB<br/>chroma_sessions/&lt;id&gt;/")]
-    end
-
-    EMB["MiniLM Embeddings<br/>(all-MiniLM-L6-v2)"]
-    LLM["LiteLLM Provider<br/>(Groq / OpenAI / etc.)"]
-
-    U1 -->|POST /upload| ING
-    ING --> FILES
-    ING --> EMB --> CHROMA
-
-    U2 -->|POST /ask or /compare| RAG
-    RAG <-->|Retrieve Chunks| CHROMA
-    RAG <-->|Generate Grounded Response| LLM
-    RAG -->|Answer + Sources| U2
-
-    U2 --> U3
-    U3 -->|POST /page-image| HL
-    FILES --> HL
-    HL -->|Annotated PNG| U4
 
 
 ### App Screenshots
@@ -115,4 +77,42 @@ Ask-My-Document/
 ├── requirements.txt
 └── README.md
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Browser["Browser UI (static/index.html)"]
+        U1["Upload up to 5 PDFs<br/>(X-Session-ID)"]
+        U2["Ask Question or<br/>Compare PDFs"]
+        U3["Page Deck &<br/>Citation Chips"]
+        U4["Highlighted PDF<br/>Page Viewer"]
+    end
+
+    subgraph Backend["FastAPI Server (api.py)"]
+        ING["src/ingest.py<br/>Extract & Chunk"]
+        RAG["src/rag_pipeline.py<br/>Q&A & Compare Table"]
+        HL["PyMuPDF Highlighter<br/>/page-image"]
+    end
+
+    subgraph Storage["Isolated Session Storage"]
+        FILES[("Session PDFs<br/>data/sessions/&lt;id&gt;/")]
+        CHROMA[("Session ChromaDB<br/>chroma_sessions/&lt;id&gt;/")]
+    end
+
+    EMB["MiniLM Embeddings<br/>(all-MiniLM-L6-v2)"]
+    LLM["LiteLLM Provider<br/>(Groq / OpenAI / etc.)"]
+
+    U1 -->|POST /upload| ING
+    ING --> FILES
+    ING --> EMB --> CHROMA
+
+    U2 -->|POST /ask or /compare| RAG
+    RAG <-->|Retrieve Chunks| CHROMA
+    RAG <-->|Generate Grounded Response| LLM
+    RAG -->|Answer + Sources| U2
+
+    U2 --> U3
+    U3 -->|POST /page-image| HL
+    FILES --> HL
+    HL -->|Annotated PNG| U4
 
