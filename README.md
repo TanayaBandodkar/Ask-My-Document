@@ -30,16 +30,6 @@ A visual Retrieval-Augmented Generation (RAG) web app for reading, questioning, 
 
 Any other LiteLLM-supported provider can be selected by changing the model names and adding that provider's API-key variable to `.env`.
 
-## Prerequisites
-
-Before starting, install:
-
-- Python 3.11 or newer
-- `pip` and `venv`
-- A [Groq API key](https://console.groq.com/keys)
-- Internet access for the first embedding-model download and Groq requests
-- At least 4 GB of available RAM for the local embedding model
-
 ### Demo Workflow
 
 1. Open the web app and create a session.
