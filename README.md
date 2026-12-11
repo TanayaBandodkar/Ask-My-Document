@@ -39,17 +39,6 @@ Any other LiteLLM-supported provider can be selected by changing the model names
 5. Inspect the automatically highlighted evidence in the PDF viewer.
 6. Select **Compare Table** to compare methods, datasets, or findings across papers.
 
-
-
-### App Screenshots
-
-![Empty workspace: isolated session badge, light/dark pastel theme toggle, and split-screen layout](docs/ui_home.png)
-
-![Grounded Q&A mode: yellow sentence-level evidence highlights rendered via PyMuPDF with clickable page citations](docs/ui_qa_highlight.png)
-
-![Compare Table mode: side-by-side multi-document comparison table with latency, model, and cost metrics](docs/ui_compare_table.png)
-
-
 ## Project Structure
 Ask-My-Document/
 ├── api.py                    # FastAPI routes, session isolation, and PyMuPDF page highlighter
@@ -76,6 +65,14 @@ Ask-My-Document/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+
+### App Screenshots
+
+![Empty workspace: isolated session badge, light/dark pastel theme toggle, and split-screen layout](docs/ui_home.png)
+
+![Grounded Q&A mode: yellow sentence-level evidence highlights rendered via PyMuPDF with clickable page citations](docs/ui_qa_highlight.png)
+
+![Compare Table mode: side-by-side multi-document comparison table with latency, model, and cost metrics](docs/ui_compare_table.png)
 
 ## Architecture
 
