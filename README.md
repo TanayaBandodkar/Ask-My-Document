@@ -5,12 +5,11 @@ A visual Retrieval-Augmented Generation (RAG) web app for reading, questioning, 
 ## Key Features
 
 - **Multi-PDF Upload (Up to 5 Files):** Upload and index up to 5 PDFs in a single browser session.
-- **Isolated Sessions:** Every browser session uses an `X-Session-ID` to isolate uploaded PDFs and ChromaDB vector stores per session, with one-click session reset.
-- **Visual PDF Highlighting:** Renders PDF pages with PyMuPDF (`fitz`) and highlights answer-supporting lines directly on the page.
+- **Isolated Sessions:** Every browser session uses an Session-ID to isolate uploaded PDFs and ChromaDB vector stores per session, with one-click session reset.
+- **Visual PDF Highlighting:** Renders PDF pages with PyMuPDF and highlights answer-supporting lines directly on the page.
 - **Interactive Page Deck & Citations:** Browse pages via a visual page strip and click any citation chip to jump straight to that document and page.
 - **Q&A & Comparison Table Modes:** Ask grounded questions with source citations or generate structured Markdown comparison tables across uploaded PDFs.
-- **Light & Dark Pastel UI:** Zero-build custom frontend (`static/index.html`) with theme switching plus model, latency, and estimated cost readouts.
-- **Streamlit & Script Support:** Includes an earlier Streamlit interface (`app.py`) and standalone scripts under `src/`.
+- **Light & Dark Pastel UI:** Zero-build custom frontend with theme switching plus model, latency, and estimated cost readouts.
 
 ## Tech Stack
 
@@ -21,6 +20,34 @@ A visual Retrieval-Augmented Generation (RAG) web app for reading, questioning, 
 - **LLM Routing:** LiteLLM (configured with Groq by default, or any LiteLLM-supported provider)
 - **Config & Containerization:** `python-dotenv`, Docker
 
+## Configuration
+
+| Variable | Purpose | Example |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Authenticates Groq API requests | `gsk_...` |
+| `PRIMARY_MODEL` | Model used for the first generation attempt | `groq/llama-3.1-8b-instant` |
+| `FALLBACK_MODEL` | Model used if the primary request fails | `groq/llama-3.1-8b-instant` |
+
+Any other LiteLLM-supported provider can be selected by changing the model names and adding that provider's API-key variable to `.env`.
+
+## Prerequisites
+
+Before starting, install:
+
+- Python 3.11 or newer
+- `pip` and `venv`
+- A [Groq API key](https://console.groq.com/keys)
+- Internet access for the first embedding-model download and Groq requests
+- At least 4 GB of available RAM for the local embedding model
+
+### Demo Workflow
+
+1. Open the web app and create a session.
+2. Upload one or more PDFs and wait for indexing to finish.
+3. Select **Q&A**, enter a question, and adjust **Top-K** if needed.
+4. Read the answer and click a citation to open the cited page.
+5. Inspect the automatically highlighted evidence in the PDF viewer.
+6. Select **Compare Table** to compare methods, datasets, or findings across papers.
 
 ## Architecture
 
@@ -98,13 +125,4 @@ Ask-My-Document/
 ├── requirements.txt
 └── README.md
 
-## Configuration
-
-| Variable | Purpose | Example |
-| --- | --- | --- |
-| `GROQ_API_KEY` | Authenticates Groq API requests | `gsk_...` |
-| `PRIMARY_MODEL` | Model used for the first generation attempt | `groq/llama-3.1-8b-instant` |
-| `FALLBACK_MODEL` | Model used if the primary request fails | `groq/llama-3.1-8b-instant` |
-
-Any other LiteLLM-supported provider can be selected by changing the model names and adding that provider's API-key variable to `.env`.
 
