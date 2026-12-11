@@ -1,0 +1,7 @@
+pypdf
+langchain-text-splitters
+langchain-chroma
+langchain-huggingface
+sentence-transformers
+litellm
+python-dotenv

@@ -1,0 +1,10 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+data/sessions/
+data/uploaded_test/
+chroma_sessions/
+chroma_uploaded_test/
+.pytest_cache/
